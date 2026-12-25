@@ -66,14 +66,42 @@ const Footer = ({ onContactClick }) => {
       </div>
       
       <div style={{
-        textAlign: 'center',
         paddingTop: '2rem',
         marginTop: '3rem',
         borderTop: '1px solid rgba(255,255,255,0.05)',
         color: 'var(--text-muted)',
         fontSize: '0.875rem'
       }}>
-        © {new Date().getFullYear()} Equinox Sports Club. {t('footer.rights')}
+        <div className="container" style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '0.75rem'
+        }}>
+          <span>
+            © {new Date().getFullYear()} Equinox Sports Club. {t('footer.rights')}
+          </span>
+          <span>
+            Made by{' '}
+            <a
+              href="https://www.ironbotagency.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--gold-primary)',
+                fontWeight: 700,
+                textDecoration: 'none',
+                letterSpacing: '0.06em',
+                transition: 'color 0.2s'
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--gold-light)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--gold-primary)'; }}
+            >
+              IRONBOT
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );
