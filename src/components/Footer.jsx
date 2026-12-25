@@ -83,7 +83,7 @@ const Footer = ({ onContactClick }) => {
             © {new Date().getFullYear()} Equinox Sports Club. {t('footer.rights')}
           </span>
           <span>
-            Made by{' '}
+            Made By{' '}
             <a
               href="https://www.ironbotagency.com/"
               target="_blank"
@@ -92,13 +92,13 @@ const Footer = ({ onContactClick }) => {
                 color: 'var(--gold-primary)',
                 fontWeight: 700,
                 textDecoration: 'none',
-                letterSpacing: '0.06em',
+                letterSpacing: '0.03em',
                 transition: 'color 0.2s'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--gold-light)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--gold-primary)'; }}
             >
-              IRONBOT
+              IronBot Agency
             </a>
           </span>
         </div>
