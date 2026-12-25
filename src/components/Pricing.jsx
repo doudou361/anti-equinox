@@ -51,43 +51,59 @@ const PlanRow = ({ catName, plan, onBook, index, t }) => (
     className="plan-row"
     style={{
       display: 'flex', alignItems: 'center',
-      padding: '0.85rem 1rem', borderRadius: '10px', gap: '12px',
+      padding: '0.8rem 0.95rem', borderRadius: '10px', gap: '12px',
       background: plan.recommended ? 'rgba(197,160,89,0.08)' : 'rgba(255,255,255,0.02)',
       border:     plan.recommended ? '1px solid rgba(197,160,89,0.35)' : '1px solid rgba(255,255,255,0.06)',
     }}
   >
     {/* Label */}
-    <div className="plan-label" style={{ flex: 1, minWidth: 0 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 700, fontSize: '1rem', color: '#F4F4F5', whiteSpace: 'nowrap' }}>
+    <div className="plan-label" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <span className="plan-title" style={{ fontWeight: 700, fontSize: '0.96rem', color: '#F4F4F5', lineHeight: 1.25 }}>
           {t(`pricing.freq.${plan.frequency}`)}
         </span>
         {plan.recommended && (
           <span style={{
-            fontSize: '10px', fontWeight: 700, color: '#C5A059',
-            background: 'rgba(197,160,89,0.18)', padding: '0.12rem 0.45rem',
+            fontSize: '9.5px', fontWeight: 700, color: '#C5A059',
+            background: 'rgba(197,160,89,0.18)', padding: '0.1rem 0.42rem',
             borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.4px',
           }}>
             {t('pricing.popular')}
           </span>
         )}
       </div>
-      <span style={{ fontSize: '12px', color: '#9A948A' }}>{t(`pricing.sessions.${plan.sessions}`)}</span>
+      <span className="plan-sub" style={{ fontSize: '12px', color: '#9A948A', lineHeight: 1.3 }}>
+        {t(`pricing.sessions.${plan.sessions}`)}
+      </span>
     </div>
 
     {/* Price */}
     <span className="plan-price" style={{
-      fontWeight: 700, fontSize: '1.08rem', color: '#C5A059',
-      whiteSpace: 'nowrap', flexShrink: 0,
+      fontWeight: 700, fontSize: '1rem', color: '#C5A059',
+      whiteSpace: 'nowrap', flexShrink: 0, textAlign: 'right',
     }}>
       {formatDA(plan.monthlyRate)}
     </span>
 
     {/* CTA */}
     <button
-      className="btn-glow"
+      className="plan-cta"
       onClick={() => onBook(catName, plan)}
-      style={{ padding: '0.45rem 0.95rem', fontSize: '0.82rem', borderRadius: '6px', flexShrink: 0, whiteSpace: 'nowrap' }}
+      style={{
+        padding: '0.44rem 0.85rem',
+        fontSize: '0.82rem',
+        fontWeight: 700,
+        borderRadius: '7px',
+        flexShrink: 0,
+        whiteSpace: 'nowrap',
+        cursor: 'pointer',
+        background: 'rgba(197,160,89,0.14)',
+        color: '#C5A059',
+        border: '1px solid rgba(197,160,89,0.42)',
+        transition: 'all 0.18s',
+      }}
+      onMouseEnter={(e) => { e.currentTarget.style.background = '#C5A059'; e.currentTarget.style.color = '#0A0A0A'; }}
+      onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.14)'; e.currentTarget.style.color = '#C5A059'; }}
     >
       {t('pricing.bookBtn')}
     </button>
@@ -140,9 +156,9 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
         </motion.div>
 
         {/* Row 1 — Musculation & CrossFit + Right column (Option Multi-Activités + Séance Libre) */}
-        <div style={{
+        <div className="pricing-grid" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
           gap: '1.75rem',
           marginBottom: '1.75rem',
           alignItems: 'stretch',
@@ -154,7 +170,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="glass"
+            className="glass pricing-card"
             style={{
               borderRadius: '16px', padding: '2rem',
               border: '1px solid rgba(197,160,89,0.28)',
@@ -215,7 +231,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           </motion.div>
 
           {/* ── Right Column: Option Multi-Activités + Séance Libre ── */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+          <div className="pricing-grid" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
 
             {/* Option Multi-Activités Card */}
             <motion.div
@@ -223,7 +239,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="glass"
+              className="glass pricing-card"
               style={{
                 borderRadius: '16px', padding: '2rem',
                 border: '1px solid rgba(197,160,89,0.35)',
@@ -272,7 +288,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 }}
               whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.45)' }}
-              className="glass"
+              className="glass pricing-card"
               style={{
                 borderRadius: '16px', padding: '1.85rem 2rem',
                 border: '1px solid rgba(255,255,255,0.08)',
@@ -354,9 +370,9 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
         </motion.div>
 
         {/* Row 3 — Offres Spéciales + Pack VIP */}
-        <div style={{
+        <div className="pricing-grid" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '1.75rem',
           alignItems: 'stretch',
         }}>
@@ -367,7 +383,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="glass"
+            className="glass pricing-card"
             style={{
               borderRadius: '16px', padding: '2rem',
               border: '1px solid rgba(255,255,255,0.07)',
@@ -384,10 +400,11 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
               </h3>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.85rem' }}>
+            <div className="special-offers-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.85rem' }}>
               {specialOffers.map((offer) => (
                 <div
                   key={offer.label}
+                  className="special-offer-card"
                   style={{
                     borderRadius: '12px', padding: '1.15rem 0.65rem',
                     background: 'rgba(197,160,89,0.06)',
@@ -399,7 +416,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
                   <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#E4E4E7' }}>
                     {offer.label}
                   </span>
-                  <span style={{
+                  <span className="special-offer-badge" style={{
                     background: 'linear-gradient(135deg, #D9B36C 0%, #B88E3F 100%)',
                     color: '#0A0A0A', fontWeight: 900, fontSize: '0.88rem',
                     padding: '0.35rem 0.65rem', borderRadius: '8px', lineHeight: 1.2,
@@ -419,7 +436,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.70)', boxShadow: '0 12px 35px rgba(197,160,89,0.20)' }}
-            className="glass"
+            className="glass pricing-card"
             style={{
               borderRadius: '16px', padding: '2rem',
               border: '1px solid rgba(197,160,89,0.35)',

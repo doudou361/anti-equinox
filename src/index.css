@@ -198,21 +198,33 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1rem;
   }
 
-  /* --- Standard plan rows (price + label side by side) --- */
+  /* --- Standard plan rows (clean mobile layout matching BookingModal) --- */
   .plan-row {
-    gap: 14px !important;
+    gap: 10px !important;
+    padding: 0.7rem 0.75rem !important;
   }
   .plan-row .plan-label {
     flex: 1 !important;
     min-width: 0 !important;
   }
-  .plan-row .plan-label span:first-child {
-    font-size: 1.05rem !important;
+  .plan-row .plan-title {
+    font-size: 0.9rem !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+  .plan-row .plan-sub {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
   }
   .plan-row .plan-price {
     white-space: nowrap !important;
     flex-shrink: 0 !important;
-    font-size: 1.15rem !important;
+    font-size: 0.92rem !important;
+  }
+  .plan-row .plan-cta {
+    padding: 0.4rem 0.72rem !important;
+    font-size: 0.78rem !important;
+    flex-shrink: 0 !important;
   }
 
   /* --- Promo plan rows: stack vertically --- */
@@ -241,6 +253,46 @@ h1, h2, h3, h4, h5, h6 {
 
   section {
     padding: 3.5rem 1rem !important;
+  }
+
+  #pricing {
+    padding: 3.5rem 0 !important;
+  }
+  #pricing .container {
+    padding: 0 0.85rem !important;
+  }
+  .pricing-card {
+    padding: 1.25rem 0.9rem !important;
+  }
+  .pricing-grid {
+    gap: 1.25rem !important;
+  }
+  .special-offers-grid {
+    gap: 0.55rem !important;
+  }
+  .special-offer-card {
+    padding: 0.85rem 0.4rem !important;
+  }
+  .special-offer-badge {
+    font-size: 0.76rem !important;
+    padding: 0.3rem 0.35rem !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .plan-row {
+    gap: 8px !important;
+    padding: 0.65rem 0.65rem !important;
+  }
+  .plan-row .plan-title {
+    font-size: 0.84rem !important;
+  }
+  .plan-row .plan-price {
+    font-size: 0.84rem !important;
+  }
+  .plan-row .plan-cta {
+    padding: 0.36rem 0.6rem !important;
+    font-size: 0.74rem !important;
   }
 }
 
