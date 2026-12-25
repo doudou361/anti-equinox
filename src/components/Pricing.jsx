@@ -378,7 +378,11 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.55rem',
                   }}
                 >
-                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#E4E4E7' }}>
+                  <span style={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem',
+                    fontSize: '0.9rem', fontWeight: 700, color: '#E4E4E7',
+                  }}>
+                    <CalendarCheck size={14} color="#C5A059" />
                     {offer.label}
                   </span>
                   <span className="special-offer-badge" style={{
@@ -516,6 +520,46 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           </motion.div>
 
         </div>
+
+        {/* Row 5 — Validité des abonnements : 1 Mois prominent bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="glass pricing-card"
+          style={{
+            marginTop: '1.75rem',
+            borderRadius: '14px',
+            padding: '1.15rem 1.75rem',
+            border: '1px solid rgba(197,160,89,0.40)',
+            background: 'linear-gradient(90deg, rgba(197,160,89,0.08) 0%, rgba(15,15,18,0.9) 50%, rgba(197,160,89,0.08) 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.9rem',
+          }}
+        >
+          <div style={{
+            width: '40px', height: '40px', borderRadius: '50%', flexShrink: 0,
+            border: '1.5px solid #C5A059',
+            background: 'rgba(197,160,89,0.12)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            color: '#C5A059',
+          }}>
+            <CalendarCheck size={20} strokeWidth={1.85} />
+          </div>
+          <span style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: '1.2rem',
+            fontWeight: 700,
+            letterSpacing: '0.8px',
+            textTransform: 'uppercase',
+            color: '#F4F4F5',
+          }}>
+            {t('pricing.validityNote')}
+          </span>
+        </motion.div>
       </div>
     </section>
   );

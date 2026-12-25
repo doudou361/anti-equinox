@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, AlertCircle, Crown, ArrowLeft, User, Users, Layers, Check } from 'lucide-react';
+import { X, AlertCircle, Crown, ArrowLeft, User, Users, Layers, Check, Gift, CalendarCheck } from 'lucide-react';
 import { MULTI_ACTIVITY_MONTHLY_RATE } from '../data/pricing';
 import { calculatePlanTotal, formatDA, getPricingCategory } from '../lib/pricing';
 import { useLanguage } from '../context/LanguageContext';
@@ -190,6 +190,108 @@ const PlanPickerRow = ({ catKey, plan, special, onSelect, t }) => (
   </div>
 );
 
+// ── Offres Spéciales & Validité blocks (matching client poster) ──────────────
+
+const SpecialOffersStrip = ({ t, selectedMonths = null, onSelectMonths = null }) => {
+  const offers = [
+    { months: 3,  label: t('pricing.offer3mLabel'),  badge: t('pricing.offer3mBadge') },
+    { months: 6,  label: t('pricing.offer6mLabel'),  badge: t('pricing.offer6mBadge') },
+    { months: 12, label: t('pricing.offer12mLabel'), badge: t('pricing.offer12mBadge') },
+  ];
+
+  return (
+    <div style={{
+      marginTop: onSelectMonths ? '0.65rem' : '1rem',
+      padding: '0.85rem',
+      borderRadius: '10px',
+      background: 'rgba(var(--theme-rgb), 0.05)',
+      border: '1px solid rgba(var(--theme-rgb), 0.25)',
+    }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
+        marginBottom: '0.6rem', color: 'var(--theme-primary)',
+      }}>
+        <Gift size={14} strokeWidth={2} />
+        <span style={{
+          fontSize: '11px', fontWeight: 800, letterSpacing: '1.1px',
+          textTransform: 'uppercase', fontFamily: 'var(--font-heading)',
+        }}>
+          {t('pricing.specialOffersTitle')}
+        </span>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.45rem' }}>
+        {offers.map((offer) => {
+          const active = selectedMonths === offer.months;
+          const Tag = onSelectMonths ? 'div' : 'div';
+          return (
+            <Tag
+              key={offer.months}
+              onClick={onSelectMonths ? () => onSelectMonths(offer.months) : undefined}
+              style={{
+                borderRadius: '8px',
+                padding: '0.5rem 0.35rem',
+                background: active ? 'rgba(var(--theme-rgb), 0.18)' : 'rgba(10,10,10,0.75)',
+                border: `1px solid ${active ? 'var(--theme-primary)' : 'rgba(var(--theme-rgb), 0.30)'}`,
+                textAlign: 'center',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem',
+                cursor: onSelectMonths ? 'pointer' : 'default',
+                transition: 'all 0.18s',
+              }}
+            >
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
+                fontSize: '11px', fontWeight: 700, color: '#E4E4E7',
+              }}>
+                <CalendarCheck size={11} color="var(--theme-primary)" />
+                {offer.label}
+              </span>
+              <span style={{
+                width: '100%',
+                background: 'var(--theme-primary)',
+                color: '#0A0A0A',
+                fontWeight: 800,
+                fontSize: '10.5px',
+                padding: '0.25rem 0.2rem',
+                borderRadius: '5px',
+                lineHeight: 1.2,
+              }}>
+                {offer.badge}
+              </span>
+            </Tag>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const ValidityNotice = ({ t }) => (
+  <div style={{
+    marginTop: '0.75rem',
+    padding: '0.7rem 0.9rem',
+    borderRadius: '10px',
+    background: 'rgba(10,10,10,0.75)',
+    border: '1px solid rgba(var(--theme-rgb), 0.35)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.65rem',
+  }}>
+    <div style={{
+      width: '30px', height: '30px', borderRadius: '50%', flexShrink: 0,
+      border: '1.5px solid var(--theme-primary)',
+      background: 'rgba(var(--theme-rgb), 0.12)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      color: 'var(--theme-primary)',
+    }}>
+      <CalendarCheck size={15} />
+    </div>
+    <span style={{
+      fontSize: '12px', fontWeight: 700, letterSpacing: '0.4px',
+      textTransform: 'uppercase', color: '#F4F4F5',
+    }}>
+      {t('pricing.validityNote')}
+    </span>
+  </div>
+);
+
 const PlanPicker = ({ onSelect }) => {
   const { t } = useLanguage();
   const [waBlocked, setWaBlocked] = useState(false);
@@ -236,6 +338,9 @@ const PlanPicker = ({ onSelect }) => {
           <WhatsAppBlockedNotice url={SL_WA_URL} />
         </div>
       )}
+
+      <SpecialOffersStrip t={t} />
+      <ValidityNotice t={t} />
     </div>
   );
 };
@@ -410,6 +515,9 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
             </button>
           ))}
         </div>
+
+        <SpecialOffersStrip t={t} selectedMonths={months} onSelectMonths={setMonths} />
+        <ValidityNotice t={t} />
       </div>
 
       {/* Option Multi-Activités toggle */}
