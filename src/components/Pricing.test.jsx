@@ -39,14 +39,18 @@ describe('Pricing', () => {
 
   it('renders one booking button per subscription plan', () => {
     renderPricing();
-    const plans = category('musculation_crossfit').plans;
+    const plans = [
+      ...category('musculation_cross_training').plans,
+      ...category('musculation_avec_crossfit').plans,
+    ];
     expect(screen.getAllByRole('button', { name: fr.bookBtn })).toHaveLength(plans.length);
   });
 
   it('prices every plan from the pricing data', () => {
     renderPricing();
     const rates = [
-      ...category('musculation_crossfit').plans,
+      ...category('musculation_cross_training').plans,
+      ...category('musculation_avec_crossfit').plans,
       ...category('pack_vip').plans,
       ...category('seance_libre').plans,
     ].map((p) => p.monthlyRate);
@@ -73,7 +77,7 @@ describe('Pricing', () => {
   it('passes the selected plan up when booking a subscription', async () => {
     const user = userEvent.setup();
     const onPlanBook = renderPricing();
-    const firstPlan = category('musculation_crossfit').plans[0];
+    const firstPlan = category('musculation_cross_training').plans[0];
 
     await user.click(screen.getAllByRole('button', { name: fr.bookBtn })[0]);
     expect(onPlanBook).toHaveBeenCalledWith(expect.objectContaining({

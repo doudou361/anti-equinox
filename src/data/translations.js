@@ -48,16 +48,22 @@ export const translations = {
       selectPlan: "Sélectionner",
       popular: "POPULAIRE",
       planNames: {
+        muscCT: "Musculation / Cross Training",
         muscCF: "Musculation & CrossFit",
         vip: "Pack VIP",
         libre: "Séance Libre"
       },
       desc: {
-        muscCF: "Accès complet aux espaces Musculation & CrossFit. Validité des abonnements : 1 mois.",
+        muscCT: "Accès à la salle avec machines et zones de musculation/cross training.",
+        muscCF: "Le pack complet incluant la musculation classique et les séances encadrées de CrossFit. Validité : 1 mois.",
         vip: "L'expérience premium absolue de l'Équinox Sports Club.",
         libre: "Venez vous entraîner pour une seule séance, sans engagement."
       },
       freq: {
+        "1x Semaine": "1x Semaine",
+        "2x Semaine": "2x Semaine",
+        "3x Semaine": "3x Semaine",
+        "4x Semaine": "4x Semaine",
         "4 Séances / Mois": "4 Séances / Mois",
         "8 Séances / Mois": "8 Séances / Mois",
         "12 Séances / Mois": "12 Séances / Mois",
@@ -67,6 +73,10 @@ export const translations = {
         "1 Séance": "1 Séance"
       },
       sessions: {
+        "4 séances / mois": "4 séances / mois",
+        "8 séances / mois": "8 séances / mois",
+        "12 séances / mois": "12 séances / mois",
+        "16 séances / mois": "16 séances / mois",
         "1x Semaine": "1x Semaine",
         "2x Semaine": "2x Semaine",
         "3x Semaine": "3x Semaine",
@@ -286,16 +296,22 @@ export const translations = {
       selectPlan: "Select Plan",
       popular: "POPULAR",
       planNames: {
+        muscCT: "Musculation / Cross Training",
         muscCF: "Musculation & CrossFit",
         vip: "VIP Pack",
         libre: "Single Session"
       },
       desc: {
-        muscCF: "Full access to Musculation & CrossFit areas. Subscription validity: 1 month.",
+        muscCT: "Full access to the gym with machines and free weights.",
+        muscCF: "The complete package including classic gym and guided CrossFit sessions. Validity: 1 month.",
         vip: "The ultimate premium experience at Équinox Sports Club.",
         libre: "Drop-in and train for a single session, no commitment."
       },
       freq: {
+        "1x Semaine": "1x Weekly",
+        "2x Semaine": "2x Weekly",
+        "3x Semaine": "3x Weekly",
+        "4x Semaine": "4x Weekly",
         "4 Séances / Mois": "4 Sessions / Month",
         "8 Séances / Mois": "8 Sessions / Month",
         "12 Séances / Mois": "12 Sessions / Month",
@@ -305,6 +321,10 @@ export const translations = {
         "1 Séance": "1 Session"
       },
       sessions: {
+        "4 séances / mois": "4 sessions / month",
+        "8 séances / mois": "8 sessions / month",
+        "12 séances / mois": "12 sessions / month",
+        "16 séances / mois": "16 sessions / month",
         "1x Semaine": "1x Weekly",
         "2x Semaine": "2x Weekly",
         "3x Semaine": "3x Weekly",

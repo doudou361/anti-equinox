@@ -193,12 +193,18 @@ const PlanPickerRow = ({ catKey, plan, special, onSelect, t }) => (
 const PlanPicker = ({ onSelect }) => {
   const { t } = useLanguage();
   const [waBlocked, setWaBlocked] = useState(false);
-  const muscCF = getPricingCategory('musculation_crossfit');
+  const muscCT = getPricingCategory('musculation_cross_training');
+  const muscCF = getPricingCategory('musculation_avec_crossfit');
   const vip    = getPricingCategory('pack_vip');
   const libre  = getPricingCategory('seance_libre');
 
   return (
     <div style={{ padding: '0.25rem 1.5rem 1.5rem' }}>
+      <SectionLabel>{t('pricing.planNames.muscCT')}</SectionLabel>
+      {muscCT.plans.map((p) => (
+        <PlanPickerRow key={p.id} catKey="muscCT" plan={p} onSelect={onSelect} t={t} />
+      ))}
+
       <SectionLabel>{t('pricing.planNames.muscCF')}</SectionLabel>
       {muscCF.plans.map((p) => (
         <PlanPickerRow key={p.id} catKey="muscCF" plan={p} onSelect={onSelect} t={t} />

@@ -10,7 +10,7 @@ const fr = translations.fr;
 const bm = fr.bookingModal;
 const errs = bm.errors;
 
-const PLAN = { id: 'mc_12', catKey: 'muscCF', frequency: '12 Séances / Mois', monthlyRate: 4000, allowMultiActivity: true };
+const PLAN = { id: 'mcf_3', catKey: 'muscCF', frequency: '12 Séances / Mois', monthlyRate: 4000, allowMultiActivity: true };
 
 // The submit and receipt labels are hardcoded French, not translation keys.
 const CONFIRM_BTN = 'Confirmer la Réservation';
@@ -264,7 +264,7 @@ describe('BookingModal submission', () => {
         bloodGroup: 'O+',
         birthdate: '2000-01-01'
       },
-      planId: 'mc_12',
+      planId: 'mcf_3',
       months: 1,
       multiActivity: false,
       discountCode: null,

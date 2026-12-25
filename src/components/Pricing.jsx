@@ -110,13 +110,84 @@ const PlanRow = ({ catName, plan, onBook, index, t }) => (
   </motion.div>
 );
 
+// ── Category section card ─────────────────────────────────────────────────────
+
+const CategoryCard = ({ cat, catKey, icon, onBook, onCrossfitClick, showValidity = false, delay = 0, t }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5, delay }}
+    className="glass pricing-card"
+    style={{
+      borderRadius: '16px', padding: '2rem',
+      border: catKey === 'muscCF' ? '1px solid rgba(197,160,89,0.28)' : '1px solid rgba(255,255,255,0.06)',
+      display: 'flex', flexDirection: 'column', gap: '1.15rem',
+    }}
+  >
+    {/* Header */}
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+      <div style={{ color: 'var(--gold-primary)', flexShrink: 0, marginTop: '2px' }}>{icon}</div>
+      <div>
+        <h3 style={{ color: '#F4F4F5', fontSize: '1.3rem', margin: 0, lineHeight: 1.2, fontFamily: 'var(--font-heading)' }}>
+          {t(`pricing.planNames.${catKey}`)}
+        </h3>
+        <p style={{ color: '#9A948A', fontSize: '13px', margin: '0.25rem 0 0', lineHeight: 1.5 }}>
+          {t(`pricing.desc.${catKey}`)}
+        </p>
+      </div>
+    </div>
+
+    {/* Plan rows */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      {cat.plans.map((plan, i) => (
+        <PlanRow key={plan.id} catName={cat.name} plan={plan} onBook={onBook} index={i} t={t} />
+      ))}
+    </div>
+
+    {(showValidity || onCrossfitClick) && (
+      <div style={{
+        marginTop: 'auto', paddingTop: '0.5rem',
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem',
+      }}>
+        {showValidity && (
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+            fontSize: '12px', color: '#9A948A', fontWeight: 600,
+          }}>
+            <CalendarCheck size={15} color="#C5A059" />
+            {t('pricing.validityNote')}
+          </span>
+        )}
+
+        {onCrossfitClick && (
+          <button
+            onClick={onCrossfitClick}
+            style={{
+              background: 'transparent',
+              border: '1px solid rgba(197,160,89,0.35)', color: '#C5A059',
+              padding: '0.5rem 0.9rem', borderRadius: '8px', fontSize: '0.85rem',
+              fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.1)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+          >
+            {t('pricing.seeSchedule')}
+          </button>
+        )}
+      </div>
+    )}
+  </motion.div>
+);
+
 // ── Main Pricing component ────────────────────────────────────────────────────
 
 const Pricing = ({ onPlanBook, onCrossfitClick }) => {
   const { t, tList } = useLanguage();
   const [waBlocked, setWaBlocked] = useState(false);
 
-  const muscCF = getPricingCategory('musculation_crossfit');
+  const muscCT = getPricingCategory('musculation_cross_training');
+  const muscCF = getPricingCategory('musculation_avec_crossfit');
   const vip    = getPricingCategory('pack_vip');
   const libre  = getPricingCategory('seance_libre');
 
@@ -155,7 +226,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           </p>
         </motion.div>
 
-        {/* Row 1 — Musculation & CrossFit + Right column (Option Multi-Activités + Séance Libre) */}
+        {/* Row 1 — Musculation / Cross Training + Musculation & CrossFit */}
         <div className="pricing-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
@@ -163,180 +234,25 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           marginBottom: '1.75rem',
           alignItems: 'stretch',
         }}>
-
-          {/* ── Musculation & CrossFit Card ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="glass pricing-card"
-            style={{
-              borderRadius: '16px', padding: '2rem',
-              border: '1px solid rgba(197,160,89,0.28)',
-              display: 'flex', flexDirection: 'column', gap: '1.15rem',
-            }}
-          >
-            {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
-              <div style={{ color: 'var(--gold-primary)', flexShrink: 0, marginTop: '2px' }}>
-                <DumbbellIcon />
-              </div>
-              <div>
-                <h3 style={{ color: '#F4F4F5', fontSize: '1.35rem', margin: 0, lineHeight: 1.2, fontFamily: 'var(--font-heading)' }}>
-                  {t('pricing.planNames.muscCF')}
-                </h3>
-                <p style={{ color: '#9A948A', fontSize: '13px', margin: '0.25rem 0 0', lineHeight: 1.5 }}>
-                  {t('pricing.desc.muscCF')}
-                </p>
-              </div>
-            </div>
-
-            {/* Plan rows */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {muscCF.plans.map((plan, i) => (
-                <PlanRow key={plan.id} catName={muscCF.name} plan={plan} onBook={openModal} index={i} t={t} />
-              ))}
-            </div>
-
-            {/* Validity & CrossFit Schedule footer */}
-            <div style={{
-              marginTop: 'auto', paddingTop: '0.5rem',
-              display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem',
-            }}>
-              <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                fontSize: '12px', color: '#9A948A', fontWeight: 600,
-              }}>
-                <CalendarCheck size={15} color="#C5A059" />
-                {t('pricing.validityNote')}
-              </span>
-
-              {onCrossfitClick && (
-                <button
-                  onClick={onCrossfitClick}
-                  style={{
-                    background: 'transparent',
-                    border: '1px solid rgba(197,160,89,0.35)', color: '#C5A059',
-                    padding: '0.5rem 0.9rem', borderRadius: '8px', fontSize: '0.85rem',
-                    fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.1)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-                >
-                  {t('pricing.seeSchedule')}
-                </button>
-              )}
-            </div>
-          </motion.div>
-
-          {/* ── Right Column: Option Multi-Activités + Séance Libre ── */}
-          <div className="pricing-grid" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-
-            {/* Option Multi-Activités Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="glass pricing-card"
-              style={{
-                borderRadius: '16px', padding: '2rem',
-                border: '1px solid rgba(197,160,89,0.35)',
-                background: 'linear-gradient(180deg, rgba(197,160,89,0.07) 0%, rgba(255,255,255,0.02) 100%)',
-                display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
-                gap: '0.9rem', flex: 1, justifyContent: 'center',
-              }}
-            >
-              <div style={{
-                width: '50px', height: '50px', borderRadius: '12px',
-                background: 'rgba(197,160,89,0.14)', border: '1px solid rgba(197,160,89,0.35)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C5A059',
-              }}>
-                <Layers size={26} strokeWidth={1.75} />
-              </div>
-
-              <h3 style={{
-                color: '#F4F4F5', fontSize: '1.35rem', margin: 0,
-                fontFamily: 'var(--font-heading)', letterSpacing: '0.5px', textTransform: 'uppercase',
-              }}>
-                {t('pricing.multiActivityTitle')}
-              </h3>
-
-              <div style={{
-                background: 'linear-gradient(135deg, #D9B36C 0%, #B88E3F 100%)',
-                color: '#0A0A0A', fontWeight: 900, fontSize: '1.25rem',
-                padding: '0.45rem 1.25rem', borderRadius: '999px',
-                fontFamily: 'var(--font-heading)', letterSpacing: '0.4px',
-                boxShadow: '0 6px 20px rgba(197,160,89,0.25)',
-              }}>
-                {t('pricing.multiActivityPrice')}
-              </div>
-
-              <p style={{ color: '#E4E4E7', fontSize: '0.95rem', margin: '0.2rem 0 0', lineHeight: 1.5, maxWidth: '300px' }}>
-                {t('pricing.multiActivityDesc')}
-              </p>
-              <p style={{ color: '#9A948A', fontSize: '12px', margin: 0 }}>
-                {t('pricing.multiActivityHint')}
-              </p>
-            </motion.div>
-
-            {/* Séance Libre Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.45)' }}
-              className="glass pricing-card"
-              style={{
-                borderRadius: '16px', padding: '1.85rem 2rem',
-                border: '1px solid rgba(255,255,255,0.08)',
-                display: 'flex', flexDirection: 'column', gap: '1rem',
-                transition: 'border-color 0.3s, box-shadow 0.3s',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div style={{ color: 'var(--gold-primary)' }}>
-                    <CalendarIcon />
-                  </div>
-                  <div>
-                    <h3 style={{ color: '#F4F4F5', fontSize: '1.3rem', margin: 0, fontFamily: 'var(--font-heading)' }}>
-                      {t('pricing.planNames.libre')}
-                    </h3>
-                    <span style={{ fontSize: '12px', color: '#9A948A' }}>
-                      {t('pricing.sessions.Accès unitaire — sans engagement')}
-                    </span>
-                  </div>
-                </div>
-
-                <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#C5A059', fontFamily: 'var(--font-heading)', whiteSpace: 'nowrap' }}>
-                  {formatDA(libre.plans[0].monthlyRate)}
-                  <span style={{ fontSize: '0.85rem', fontWeight: 400, color: '#9A948A' }}>{t('pricing.pricePerSession')}</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setWaBlocked(!openExternalUrl(SL_WA_URL))}
-                style={{
-                  width: '100%', padding: '0.8rem 1rem', borderRadius: '8px',
-                  background: 'rgba(197,160,89,0.12)', border: '1px solid rgba(197,160,89,0.45)',
-                  color: '#C5A059', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                  transition: 'all 0.2s',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#C5A059'; e.currentTarget.style.color = '#0A0A0A'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.12)'; e.currentTarget.style.color = '#C5A059'; }}
-              >
-                <WAIcon />
-                {t('pricing.bookSession')}
-              </button>
-
-              {waBlocked && <WhatsAppBlockedNotice url={SL_WA_URL} />}
-            </motion.div>
-
-          </div>
+          <CategoryCard
+            cat={muscCT}
+            catKey="muscCT"
+            icon={<DumbbellIcon />}
+            onBook={openModal}
+            showValidity
+            delay={0}
+            t={t}
+          />
+          <CategoryCard
+            cat={muscCF}
+            catKey="muscCF"
+            icon={<DumbbellIcon />}
+            onBook={openModal}
+            onCrossfitClick={onCrossfitClick}
+            showValidity
+            delay={0.1}
+            t={t}
+          />
         </div>
 
         {/* Row 2 — Cardio 100% Gratuit Banner */}
@@ -345,7 +261,7 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.1 }}
-          className="glass"
+          className="glass pricing-card"
           style={{
             borderRadius: '14px', padding: '1.35rem 1.75rem',
             marginBottom: '1.75rem',
@@ -369,15 +285,64 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
           </p>
         </motion.div>
 
-        {/* Row 3 — Offres Spéciales + Pack VIP */}
+        {/* Row 3 — Option Multi-Activités + Offres Spéciales */}
         <div className="pricing-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '1.75rem',
+          marginBottom: '1.75rem',
           alignItems: 'stretch',
         }}>
 
-          {/* ── Offres Spéciales Card ── */}
+          {/* Option Multi-Activités Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="glass pricing-card"
+            style={{
+              borderRadius: '16px', padding: '2rem',
+              border: '1px solid rgba(197,160,89,0.35)',
+              background: 'linear-gradient(180deg, rgba(197,160,89,0.07) 0%, rgba(255,255,255,0.02) 100%)',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
+              gap: '0.9rem', justifyContent: 'center',
+            }}
+          >
+            <div style={{
+              width: '50px', height: '50px', borderRadius: '12px',
+              background: 'rgba(197,160,89,0.14)', border: '1px solid rgba(197,160,89,0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C5A059',
+            }}>
+              <Layers size={26} strokeWidth={1.75} />
+            </div>
+
+            <h3 style={{
+              color: '#F4F4F5', fontSize: '1.35rem', margin: 0,
+              fontFamily: 'var(--font-heading)', letterSpacing: '0.5px', textTransform: 'uppercase',
+            }}>
+              {t('pricing.multiActivityTitle')}
+            </h3>
+
+            <div style={{
+              background: 'linear-gradient(135deg, #D9B36C 0%, #B88E3F 100%)',
+              color: '#0A0A0A', fontWeight: 900, fontSize: '1.2rem',
+              padding: '0.45rem 1.25rem', borderRadius: '999px',
+              fontFamily: 'var(--font-heading)', letterSpacing: '0.4px',
+              boxShadow: '0 6px 20px rgba(197,160,89,0.25)',
+            }}>
+              {t('pricing.multiActivityPrice')}
+            </div>
+
+            <p style={{ color: '#E4E4E7', fontSize: '0.95rem', margin: '0.2rem 0 0', lineHeight: 1.5, maxWidth: '320px' }}>
+              {t('pricing.multiActivityDesc')}
+            </p>
+            <p style={{ color: '#9A948A', fontSize: '12px', margin: 0 }}>
+              {t('pricing.multiActivityHint')}
+            </p>
+          </motion.div>
+
+          {/* Offres Spéciales Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -428,6 +393,16 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
               ))}
             </div>
           </motion.div>
+
+        </div>
+
+        {/* Row 4 — Pack VIP + Séance Libre */}
+        <div className="pricing-grid" style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: '1.75rem',
+          alignItems: 'stretch',
+        }}>
 
           {/* ── Pack VIP ── */}
           <motion.div
@@ -482,6 +457,62 @@ const Pricing = ({ onPlanBook, onCrossfitClick }) => {
             >
               {t('pricing.bookVip')}
             </button>
+          </motion.div>
+
+          {/* ── Séance Libre ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.45)' }}
+            className="glass pricing-card"
+            style={{
+              borderRadius: '16px', padding: '2rem',
+              border: '1px solid rgba(255,255,255,0.08)',
+              display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem',
+              transition: 'border-color 0.3s, box-shadow 0.3s',
+            }}
+          >
+            <div style={{ textAlign: 'center' }}>
+              <div style={{
+                width: '48px', height: '48px', borderRadius: '12px', margin: '0 auto 0.75rem',
+                background: 'rgba(197,160,89,0.12)', border: '1px solid rgba(197,160,89,0.30)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C5A059',
+              }}>
+                <CalendarIcon />
+              </div>
+              <h3 style={{ color: '#F4F4F5', fontSize: '1.65rem', margin: '0 0 0.35rem', fontFamily: 'var(--font-heading)' }}>
+                {t('pricing.planNames.libre')}
+              </h3>
+              <p style={{ color: '#9A948A', fontSize: '13px', margin: '0 0 1rem', lineHeight: 1.5 }}>
+                {t('pricing.desc.libre')}
+              </p>
+              <div style={{ fontSize: '2rem', fontWeight: 900, color: '#C5A059', fontFamily: 'var(--font-heading)' }}>
+                {formatDA(libre.plans[0].monthlyRate)}
+                <span style={{ fontSize: '0.95rem', fontWeight: 400, color: '#9A948A' }}>{t('pricing.pricePerSession')}</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: 'auto' }}>
+              <button
+                onClick={() => setWaBlocked(!openExternalUrl(SL_WA_URL))}
+                style={{
+                  width: '100%', padding: '0.85rem 1rem', borderRadius: '8px',
+                  background: 'rgba(197,160,89,0.14)', border: '1px solid rgba(197,160,89,0.45)',
+                  color: '#C5A059', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+                  transition: 'all 0.2s',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#C5A059'; e.currentTarget.style.color = '#0A0A0A'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.14)'; e.currentTarget.style.color = '#C5A059'; }}
+              >
+                <WAIcon />
+                {t('pricing.bookSession')}
+              </button>
+
+              {waBlocked && <WhatsAppBlockedNotice url={SL_WA_URL} />}
+            </div>
           </motion.div>
 
         </div>
