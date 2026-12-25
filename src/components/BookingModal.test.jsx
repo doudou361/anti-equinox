@@ -10,7 +10,7 @@ const fr = translations.fr;
 const bm = fr.bookingModal;
 const errs = bm.errors;
 
-const PLAN = { catKey: 'muscCT', frequency: '3x Semaine', monthlyRate: 3500 };
+const PLAN = { id: 'mc_12', catKey: 'muscCF', frequency: '12 Séances / Mois', monthlyRate: 4000, allowMultiActivity: true };
 
 // The submit and receipt labels are hardcoded French, not translation keys.
 const CONFIRM_BTN = 'Confirmer la Réservation';
@@ -170,6 +170,22 @@ describe('BookingModal pricing', () => {
     expect(await screen.findByText(bm.perks)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(bm.twoMonthsFree))).toBeInTheDocument();
   });
+
+  it('adds 1 000 DA / month when Option Multi-Activités is toggled on', async () => {
+    const user = userEvent.setup();
+    renderModal({ plan: PLAN });
+    await chooseSpace(user);
+    await screen.findByText(bm.duration);
+
+    const toggle = screen.getByRole('switch');
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-checked', 'true');
+
+    expect(
+      await screen.findAllByText(money(PLAN.monthlyRate + 1000)),
+    ).not.toHaveLength(0);
+  });
 });
 
 describe('BookingModal form validation', () => {
@@ -248,7 +264,10 @@ describe('BookingModal submission', () => {
         bloodGroup: 'O+',
         birthdate: '2000-01-01'
       },
+      planId: 'mc_12',
       months: 1,
+      multiActivity: false,
+      discountCode: null,
     });
   });
 

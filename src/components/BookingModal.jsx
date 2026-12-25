@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, AlertCircle, Crown, ArrowLeft, User, Users } from 'lucide-react';
-import { calculatePlanTotal, getSavingsInfo, formatDA, getPricingCategory } from '../lib/pricing';
+import { X, AlertCircle, Crown, ArrowLeft, User, Users, Layers, Check } from 'lucide-react';
+import { MULTI_ACTIVITY_MONTHLY_RATE } from '../data/pricing';
+import { calculatePlanTotal, formatDA, getPricingCategory } from '../lib/pricing';
 import { useLanguage } from '../context/LanguageContext';
 import { openExternalUrl, buildWhatsAppUrl } from '../lib/openExternal';
 import WhatsAppBlockedNotice from './WhatsAppBlockedNotice';
@@ -16,7 +17,7 @@ const PHONE_MAX    = 20;
 
 const SL_WA_URL = buildWhatsAppUrl(
   WA_NUMBER,
-  'Bonjour 👋, je souhaite réserver une Séance Libre (500 DA) à Équinox Sports Club.'
+  'Bonjour 👋, je souhaite réserver une Séance Libre (700 DA) à Équinox Sports Club.'
 );
 
 /** Convert an <input type="date"> value (YYYY-MM-DD) to DD/MM/YYYY, or null. */
@@ -175,24 +176,29 @@ const PlanPickerRow = ({ catKey, plan, special, onSelect, t }) => (
     <span style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--theme-primary)', whiteSpace: 'nowrap' }}>
       {formatDA(plan.monthlyRate)}
     </span>
-    <ChooseBtn onClick={() => onSelect({ id: plan.id, catKey, frequency: plan.frequency, monthlyRate: plan.monthlyRate, name: plan.name })} label={t('bookingModal.chooseBtn')} />
+    <ChooseBtn
+      onClick={() => onSelect({
+        id: plan.id,
+        catKey,
+        frequency: plan.frequency,
+        monthlyRate: plan.monthlyRate,
+        name: plan.name,
+        allowMultiActivity: plan.allowMultiActivity,
+      })}
+      label={t('bookingModal.chooseBtn')}
+    />
   </div>
 );
 
 const PlanPicker = ({ onSelect }) => {
   const { t } = useLanguage();
   const [waBlocked, setWaBlocked] = useState(false);
-  const muscCT = getPricingCategory('musculation_cross_training');
-  const muscCF = getPricingCategory('musculation_avec_crossfit');
+  const muscCF = getPricingCategory('musculation_crossfit');
   const vip    = getPricingCategory('pack_vip');
+  const libre  = getPricingCategory('seance_libre');
 
   return (
     <div style={{ padding: '0.25rem 1.5rem 1.5rem' }}>
-      <SectionLabel>{t('pricing.planNames.muscCT')}</SectionLabel>
-      {muscCT.plans.map((p) => (
-        <PlanPickerRow key={p.id} catKey="muscCT" plan={p} onSelect={onSelect} t={t} />
-      ))}
-
       <SectionLabel>{t('pricing.planNames.muscCF')}</SectionLabel>
       {muscCF.plans.map((p) => (
         <PlanPickerRow key={p.id} catKey="muscCF" plan={p} onSelect={onSelect} t={t} />
@@ -214,7 +220,9 @@ const PlanPicker = ({ onSelect }) => {
           <br />
           <span style={{ fontSize: '11px', color: '#9A948A' }}>{t('pricing.sessions.Accès unitaire — sans engagement')}</span>
         </div>
-        <span style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--theme-primary)', whiteSpace: 'nowrap' }}>500 DA</span>
+        <span style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--theme-primary)', whiteSpace: 'nowrap' }}>
+          {formatDA(libre.plans[0].monthlyRate)}
+        </span>
         <ChooseBtn onClick={() => setWaBlocked(!openExternalUrl(SL_WA_URL))} label={t('bookingModal.waBtn')} isWA />
       </div>
       {waBlocked && (
@@ -266,6 +274,7 @@ const Field = ({ label, type = 'text', placeholder, value, onChange, error, maxL
 const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
   const { t } = useLanguage();
   const [months,     setMonths]     = useState(1);
+  const [multiActivity, setMultiActivity] = useState(false);
   const [bloodGroup, setBloodGroup] = useState('');
   const [birthdate,  setBirthdate]  = useState('');
   const [name,       setName]       = useState('');
@@ -277,9 +286,14 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
   const [errors,     setErrors]     = useState({});
   const [isLoading,  setIsLoading]  = useState(false);
 
-  const total       = calculatePlanTotal(plan.monthlyRate, months);
-  const full        = plan.monthlyRate * months;
-  const originalTotal = total;
+  const canAddMultiActivity =
+    plan?.allowMultiActivity !== false && plan?.id !== 'vip_1' && plan?.catKey !== 'vip';
+  const useMultiActivity = canAddMultiActivity && multiActivity;
+  const effectiveMonthlyRate =
+    plan.monthlyRate + (useMultiActivity ? MULTI_ACTIVITY_MONTHLY_RATE : 0);
+
+  const total       = calculatePlanTotal(effectiveMonthlyRate, months);
+  const full        = effectiveMonthlyRate * months;
   const discountedTotal = discountPercent > 0 ? Math.round(total * (1 - (discountPercent / 100))) : total;
   const saved       = full - discountedTotal;
   const show12Perk  = months === 12;
@@ -340,6 +354,7 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
           },
           planId: plan.id,
           months,
+          multiActivity: useMultiActivity,
           discountCode: discountPercent > 0 ? discountCode.trim() : null,
         })
       });
@@ -391,9 +406,55 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
         </div>
       </div>
 
+      {/* Option Multi-Activités toggle */}
+      {canAddMultiActivity && (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={useMultiActivity}
+          onClick={() => setMultiActivity((prev) => !prev)}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '0.85rem',
+            padding: '0.9rem 1rem', borderRadius: '10px', textAlign: 'left',
+            background: useMultiActivity ? 'rgba(var(--theme-rgb), 0.14)' : 'rgba(255,255,255,0.02)',
+            border: `1px solid ${useMultiActivity ? 'var(--theme-primary)' : 'rgba(var(--theme-rgb), 0.30)'}`,
+            cursor: 'pointer', transition: 'all 0.2s', width: '100%',
+          }}
+        >
+          <div style={{
+            width: '22px', height: '22px', borderRadius: '6px', flexShrink: 0,
+            background: useMultiActivity ? 'var(--theme-primary)' : 'transparent',
+            border: `1.5px solid ${useMultiActivity ? 'var(--theme-primary)' : 'rgba(var(--theme-rgb), 0.55)'}`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0A0A0A',
+            transition: 'all 0.18s',
+          }}>
+            {useMultiActivity && <Check size={14} strokeWidth={3} />}
+          </div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <Layers size={14} color="var(--theme-primary)" />
+              <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#F4F4F5' }}>
+                {t('bookingModal.multiActivityTitle')}
+              </span>
+            </div>
+            <p style={{ margin: '0.15rem 0 0', fontSize: '12px', color: '#9A948A', lineHeight: 1.4 }}>
+              {t('bookingModal.multiActivityDesc')}
+            </p>
+          </div>
+          <span style={{
+            fontSize: '12px', fontWeight: 800, whiteSpace: 'nowrap', flexShrink: 0,
+            color: useMultiActivity ? '#0A0A0A' : 'var(--theme-primary)',
+            background: useMultiActivity ? 'var(--theme-primary)' : 'rgba(var(--theme-rgb), 0.12)',
+            padding: '0.28rem 0.6rem', borderRadius: '999px',
+          }}>
+            {t('bookingModal.multiActivityBadge')}
+          </span>
+        </button>
+      )}
+
       {/* Live price */}
       <motion.div
-        key={`price-${months}`}
+        key={`price-${months}-${useMultiActivity}-${discountPercent}`}
         initial={{ opacity: 0.6, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.18 }}
@@ -402,8 +463,13 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
           borderRadius: '12px', padding: '1.1rem', textAlign: 'center',
         }}
       >
+        {discountPercent > 0 && (
+          <div style={{ fontSize: '0.95rem', color: '#9A948A', textDecoration: 'line-through', marginBottom: '0.25rem' }}>
+            {formatDA(total)}
+          </div>
+        )}
         <div style={{ fontSize: '2rem', fontWeight: 900, color: 'var(--theme-primary)', fontFamily: 'var(--font-heading)', letterSpacing: '-0.5px', lineHeight: 1 }}>
-          {formatDA(total)}
+          {formatDA(discountedTotal)}
         </div>
         {months > 1 && (
           <div style={{ fontSize: '12px', color: '#9A948A', marginTop: '0.3rem' }}>{t('bookingModal.forMonths')} {months} {t('bookingModal.months').toLowerCase()}</div>
@@ -579,7 +645,7 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
           <p style={{ fontSize: '12px', color: '#9A948A', fontWeight: 500 }}>Montant total</p>
           <div style={{ textAlign: 'right' }}>
             <p style={{ color: 'var(--theme-primary)', fontSize: '1.4rem', fontWeight: 800, lineHeight: 1 }}>
-              {formatDA(total)}
+              {formatDA(discountedTotal)}
             </p>
           </div>
         </div>
@@ -597,6 +663,12 @@ const BookingForm = ({ plan, gender, onSubmit, submitted, onClose }) => {
               <span style={{ color: '#9A948A' }}>Formule</span>
               <span style={{ color: '#F4F4F5', fontWeight: 600 }}>{plan.name || plan.catKey}</span>
             </div>
+            {useMultiActivity && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
+                <span style={{ color: '#9A948A' }}>{t('bookingModal.multiActivityTitle')}</span>
+                <span style={{ color: 'var(--theme-primary)', fontWeight: 600 }}>{t('bookingModal.multiActivityBadge')}</span>
+              </div>
+            )}
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
               <span style={{ color: '#9A948A' }}>Durée</span>
               <span style={{ color: '#F4F4F5', fontWeight: 600 }}>{months} {months === 1 ? 'mois' : 'mois'}</span>

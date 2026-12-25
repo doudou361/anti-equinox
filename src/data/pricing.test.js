@@ -4,10 +4,9 @@ import { pricingCategories } from './pricing';
 const allPlans = pricingCategories.flatMap((c) => c.plans);
 
 describe('pricingCategories', () => {
-  it('exposes the four categories the Pricing section renders', () => {
+  it('exposes the three categories the Pricing section renders', () => {
     expect(pricingCategories.map((c) => c.id)).toEqual([
-      'musculation_cross_training',
-      'musculation_avec_crossfit',
+      'musculation_crossfit',
       'pack_vip',
       'seance_libre',
     ]);
@@ -48,7 +47,7 @@ describe('pricingCategories', () => {
   });
 
   it('prices plans in ascending order within the recurring categories', () => {
-    for (const id of ['musculation_cross_training', 'musculation_avec_crossfit']) {
+    for (const id of ['musculation_crossfit']) {
       const rates = pricingCategories
         .find((c) => c.id === id)
         .plans.map((p) => p.monthlyRate);

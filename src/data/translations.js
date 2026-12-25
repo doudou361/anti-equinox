@@ -48,38 +48,48 @@ export const translations = {
       selectPlan: "Sélectionner",
       popular: "POPULAIRE",
       planNames: {
-        muscCT: "Musculation / Cross Training",
-        muscCF: "Musculation avec CrossFit",
+        muscCF: "Musculation & CrossFit",
         vip: "Pack VIP",
         libre: "Séance Libre"
       },
       desc: {
-        muscCT: "Accès à la salle avec machines et zones de musculation/cross training.",
-        muscCF: "Le pack complet incluant la musculation classique et les séances encadrées de CrossFit.",
+        muscCF: "Accès complet aux espaces Musculation & CrossFit. Validité des abonnements : 1 mois.",
         vip: "L'expérience premium absolue de l'Équinox Sports Club.",
         libre: "Venez vous entraîner pour une seule séance, sans engagement."
       },
       freq: {
-        "1x Semaine": "1x Semaine",
-        "2x Semaine": "2x Semaine",
-        "3x Semaine": "3x Semaine",
-        "4x Semaine": "4x Semaine",
+        "4 Séances / Mois": "4 Séances / Mois",
+        "8 Séances / Mois": "8 Séances / Mois",
+        "12 Séances / Mois": "12 Séances / Mois",
+        "16 Séances / Mois": "16 Séances / Mois",
         "Illimité": "Illimité",
-        "Mois Libre": "Mois Libre",
         "Mensuel": "Mensuel",
         "1 Séance": "1 Séance"
       },
       sessions: {
-        "4 séances / mois": "4 séances / mois",
-        "8 séances / mois": "8 séances / mois",
-        "12 séances / mois": "12 séances / mois",
-        "16 séances / mois": "16 séances / mois",
+        "1x Semaine": "1x Semaine",
+        "2x Semaine": "2x Semaine",
+        "3x Semaine": "3x Semaine",
+        "4x Semaine": "4x Semaine",
         "Accès total": "Accès total",
-        "Accès flexible": "Accès flexible",
         "Accès illimité toute la journée": "Accès illimité toute la journée",
         "Accès unitaire": "Accès unitaire",
         "Accès unitaire — sans engagement": "Accès unitaire — sans engagement"
       },
+      multiActivityTitle: "Option Multi-Activités",
+      multiActivityPrice: "+ 1 000 DA / Mois",
+      multiActivityDesc: "Ajoutez une activité supplémentaire à votre abonnement.",
+      multiActivityHint: "Sélectionnable directement lors de votre réservation.",
+      cardioTitle: "Cardio 100% Gratuit",
+      cardioDesc: "Accès à l'espace cardio au rez-de-chaussée inclus dans tous les abonnements.",
+      specialOffersTitle: "Offres Spéciales",
+      offer3mLabel: "3 Mois",
+      offer3mBadge: "-12%",
+      offer6mLabel: "6 Mois",
+      offer6mBadge: "1 Mois Gratuit",
+      offer12mLabel: "12 Mois",
+      offer12mBadge: "2 Mois Gratuits",
+      validityNote: "Validité des abonnements : 1 Mois",
       benefits: {
         water: "Bouteille d'eau gratuite",
         towel: "Serviette offerte",
@@ -214,7 +224,11 @@ export const translations = {
       },
       successText: "Message envoyé sur WhatsApp.",
       successSub: "Nous vous contacterons très bientôt.",
-      perks: "🎁 T-shirt et Shaker offerts"
+      perks: "🎁 T-shirt et Shaker offerts",
+      multiActivityTitle: "Option Multi-Activités",
+      multiActivityDesc: "Ajoutez une activité supplémentaire à votre abonnement",
+      multiActivityBadge: "+ 1 000 DA / mois",
+      multiActivityAdded: "Activée"
     },
     // Footer
     footer: {
@@ -272,38 +286,48 @@ export const translations = {
       selectPlan: "Select Plan",
       popular: "POPULAR",
       planNames: {
-        muscCT: "Musculation / Cross Training",
-        muscCF: "Musculation with CrossFit",
+        muscCF: "Musculation & CrossFit",
         vip: "VIP Pack",
         libre: "Single Session"
       },
       desc: {
-        muscCT: "Full access to the gym with machines and free weights.",
-        muscCF: "The complete package including classic gym and guided CrossFit sessions.",
+        muscCF: "Full access to Musculation & CrossFit areas. Subscription validity: 1 month.",
         vip: "The ultimate premium experience at Équinox Sports Club.",
         libre: "Drop-in and train for a single session, no commitment."
       },
       freq: {
-        "1x Semaine": "1x Weekly",
-        "2x Semaine": "2x Weekly",
-        "3x Semaine": "3x Weekly",
-        "4x Semaine": "4x Weekly",
+        "4 Séances / Mois": "4 Sessions / Month",
+        "8 Séances / Mois": "8 Sessions / Month",
+        "12 Séances / Mois": "12 Sessions / Month",
+        "16 Séances / Mois": "16 Sessions / Month",
         "Illimité": "Unlimited",
-        "Mois Libre": "Flexible Month",
         "Mensuel": "Monthly",
         "1 Séance": "1 Session"
       },
       sessions: {
-        "4 séances / mois": "4 sessions / month",
-        "8 séances / mois": "8 sessions / month",
-        "12 séances / mois": "12 sessions / month",
-        "16 séances / mois": "16 sessions / month",
+        "1x Semaine": "1x Weekly",
+        "2x Semaine": "2x Weekly",
+        "3x Semaine": "3x Weekly",
+        "4x Semaine": "4x Weekly",
         "Accès total": "Total access",
-        "Accès flexible": "Flexible access",
         "Accès illimité toute la journée": "Unlimited access all day",
         "Accès unitaire": "Single access",
         "Accès unitaire — sans engagement": "Single access — no commitment"
       },
+      multiActivityTitle: "Multi-Activity Option",
+      multiActivityPrice: "+ 1,000 DA / Month",
+      multiActivityDesc: "Add an extra activity to your membership.",
+      multiActivityHint: "Selectable directly when booking your plan.",
+      cardioTitle: "100% Free Cardio",
+      cardioDesc: "Access to the ground-floor cardio area included in all memberships.",
+      specialOffersTitle: "Special Offers",
+      offer3mLabel: "3 Months",
+      offer3mBadge: "-12%",
+      offer6mLabel: "6 Months",
+      offer6mBadge: "1 Month Free",
+      offer12mLabel: "12 Months",
+      offer12mBadge: "2 Months Free",
+      validityNote: "Subscription validity: 1 Month",
       benefits: {
         water: "Free water bottle",
         towel: "Free towel service",
@@ -438,7 +462,11 @@ export const translations = {
       },
       successText: "Message sent on WhatsApp.",
       successSub: "We will contact you very soon.",
-      perks: "🎁 Free T-shirt and Shaker"
+      perks: "🎁 Free T-shirt and Shaker",
+      multiActivityTitle: "Multi-Activity Option",
+      multiActivityDesc: "Add an extra activity to your membership",
+      multiActivityBadge: "+ 1,000 DA / month",
+      multiActivityAdded: "Active"
     },
     // Footer
     footer: {

@@ -1,4 +1,4 @@
-import { pricingCategories } from '../src/data/pricing.js';
+import { pricingCategories, MULTI_ACTIVITY_MONTHLY_RATE } from '../src/data/pricing.js';
 import { calculatePlanTotal } from '../src/lib/pricing.js';
 
 export const NAME_MAX = 60;
@@ -30,7 +30,7 @@ export function findPlan(planId) {
 export function parseBooking(body) {
   if (!body || typeof body !== 'object') return { error: 'Invalid payload.' };
 
-  const { formData, planId, months, selectedDate, selectedTime, discountCode } = body;
+  const { formData, planId, months, multiActivity, selectedDate, selectedTime, discountCode } = body;
   if (!formData || typeof formData !== 'object') return { error: 'Invalid payload.' };
 
   const fullName = typeof formData.fullName === 'string' ? formData.fullName.trim() : '';
@@ -51,6 +51,12 @@ export function parseBooking(body) {
   if (!found) return { error: 'Unknown plan.' };
 
   const { plan, category } = found;
+  const useMultiActivity = Boolean(multiActivity) && plan.allowMultiActivity !== false;
+  const effectiveMonthlyRate = plan.monthlyRate + (useMultiActivity ? MULTI_ACTIVITY_MONTHLY_RATE : 0);
+  const resolvedPlanName = useMultiActivity
+    ? `${category.name} + Option Multi-Activités`
+    : category.name;
+
   return {
     booking: {
       fullName,
@@ -59,11 +65,12 @@ export function parseBooking(body) {
       bloodGroup: bloodGroup || '-',
       birthdate: birthdate || '-',
       months,
+      multiActivity: useMultiActivity,
       planId: plan.id,
-      planName: category.name,
+      planName: resolvedPlanName,
       planFrequency: plan.frequency,
       planSessions: plan.sessions || '-',
-      total: calculatePlanTotal(plan.monthlyRate, months),
+      total: calculatePlanTotal(effectiveMonthlyRate, months),
       discountCode: typeof discountCode === 'string' ? discountCode.trim().toUpperCase() : null,
       selectedDate: typeof selectedDate === 'string' ? selectedDate.slice(0, 32) : '',
       selectedTime: typeof selectedTime === 'string' ? selectedTime.slice(0, 32) : '',

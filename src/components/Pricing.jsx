@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Crown } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Crown, Layers, HeartPulse, Gift, CalendarCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { formatDA, getPricingCategory } from '../lib/pricing';
 import { openExternalUrl, buildWhatsAppUrl } from '../lib/openExternal';
@@ -10,7 +10,7 @@ import WhatsAppBlockedNotice from './WhatsAppBlockedNotice';
 
 const SL_WA_URL = buildWhatsAppUrl(
   '213562838455',
-  'Bonjour 👋, je souhaite réserver une Séance Libre (500 DA) à Équinox Sports Club.'
+  'Bonjour 👋, je souhaite réserver une Séance Libre (700 DA) à Équinox Sports Club.'
 );
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
@@ -24,7 +24,7 @@ const DumbbellIcon = () => (
 );
 
 const CalendarIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
     fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
     <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/>
@@ -51,15 +51,15 @@ const PlanRow = ({ catName, plan, onBook, index, t }) => (
     className="plan-row"
     style={{
       display: 'flex', alignItems: 'center',
-      padding: '0.8rem 1rem', borderRadius: '10px', gap: '12px',
-      background: plan.recommended ? 'rgba(197,160,89,0.07)' : 'rgba(255,255,255,0.02)',
-      border:     plan.recommended ? '1px solid rgba(197,160,89,0.30)' : '1px solid rgba(255,255,255,0.05)',
+      padding: '0.85rem 1rem', borderRadius: '10px', gap: '12px',
+      background: plan.recommended ? 'rgba(197,160,89,0.08)' : 'rgba(255,255,255,0.02)',
+      border:     plan.recommended ? '1px solid rgba(197,160,89,0.35)' : '1px solid rgba(255,255,255,0.06)',
     }}
   >
     {/* Label */}
     <div className="plan-label" style={{ flex: 1, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-        <span style={{ fontWeight: 700, fontSize: '0.975rem', color: '#F4F4F5', whiteSpace: 'nowrap' }}>
+        <span style={{ fontWeight: 700, fontSize: '1rem', color: '#F4F4F5', whiteSpace: 'nowrap' }}>
           {t(`pricing.freq.${plan.frequency}`)}
         </span>
         {plan.recommended && (
@@ -77,7 +77,7 @@ const PlanRow = ({ catName, plan, onBook, index, t }) => (
 
     {/* Price */}
     <span className="plan-price" style={{
-      fontWeight: 700, fontSize: '1.05rem', color: '#C5A059',
+      fontWeight: 700, fontSize: '1.08rem', color: '#C5A059',
       whiteSpace: 'nowrap', flexShrink: 0,
     }}>
       {formatDA(plan.monthlyRate)}
@@ -87,199 +87,389 @@ const PlanRow = ({ catName, plan, onBook, index, t }) => (
     <button
       className="btn-glow"
       onClick={() => onBook(catName, plan)}
-      style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem', borderRadius: '6px', flexShrink: 0, whiteSpace: 'nowrap' }}
+      style={{ padding: '0.45rem 0.95rem', fontSize: '0.82rem', borderRadius: '6px', flexShrink: 0, whiteSpace: 'nowrap' }}
     >
       {t('pricing.bookBtn')}
     </button>
   </motion.div>
 );
 
-// ── Category section card ─────────────────────────────────────────────────────
-
-const CategoryCard = ({ cat, icon, onBook, onCrossfitClick, delay = 0, t }) => {
-  const catIdToKey = {
-    musculation_cross_training: 'muscCT',
-    musculation_avec_crossfit: 'muscCF',
-    pack_vip: 'vip',
-    seance_libre: 'libre'
-  };
-  const key = catIdToKey[cat.id];
-
-  return (
-  <motion.div
-    initial={{ opacity: 0, y: 28 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay }}
-    className="glass"
-    style={{
-      borderRadius: '16px', padding: '2rem',
-      border: '1px solid rgba(255,255,255,0.05)',
-      display: 'flex', flexDirection: 'column', gap: '1.1rem',
-    }}
-  >
-    {/* Header */}
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
-      <div style={{ color: 'var(--gold-primary)', flexShrink: 0, marginTop: '2px' }}>{icon}</div>
-      <div>
-        <h3 style={{ color: '#F4F4F5', fontSize: '1.25rem', margin: 0, lineHeight: 1.2 }}>
-          {t(`pricing.planNames.${key}`)}
-        </h3>
-        <p style={{ color: '#9A948A', fontSize: '13px', margin: '0.2rem 0 0', lineHeight: 1.5 }}>
-          {t(`pricing.desc.${key}`)}
-        </p>
-      </div>
-    </div>
-
-    {/* Plan rows */}
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-      {cat.plans.map((plan, i) => (
-        <PlanRow key={plan.id} catName={cat.name} plan={plan} onBook={onBook} index={i} t={t} />
-      ))}
-    </div>
-    
-    {cat.id === 'musculation_avec_crossfit' && onCrossfitClick && (
-      <button
-        onClick={onCrossfitClick}
-        style={{
-          marginTop: '0.5rem', background: 'transparent',
-          border: '1px solid rgba(197,160,89,0.3)', color: '#C5A059',
-          padding: '0.6rem', borderRadius: '8px', fontSize: '0.9rem',
-          fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s'
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.1)'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-      >
-        {t('pricing.seeSchedule')}
-      </button>
-    )}
-  </motion.div>
-  );
-};
-
 // ── Main Pricing component ────────────────────────────────────────────────────
 
 const Pricing = ({ onPlanBook, onCrossfitClick }) => {
-  const { lang, t, tList } = useLanguage();
+  const { t, tList } = useLanguage();
   const [waBlocked, setWaBlocked] = useState(false);
 
-  const muscCT  = getPricingCategory('musculation_cross_training');
-  const muscCF  = getPricingCategory('musculation_avec_crossfit');
-  const vip     = getPricingCategory('pack_vip');
-  // seance_libre hidden — do not call getPricingCategory for it
+  const muscCF = getPricingCategory('musculation_crossfit');
+  const vip    = getPricingCategory('pack_vip');
+  const libre  = getPricingCategory('seance_libre');
 
   const openModal = (catName, plan) =>
-    onPlanBook({ id: plan.id, name: catName, frequency: plan.frequency, monthlyRate: plan.monthlyRate });
+    onPlanBook({
+      id: plan.id,
+      name: catName,
+      frequency: plan.frequency,
+      monthlyRate: plan.monthlyRate,
+      allowMultiActivity: plan.allowMultiActivity,
+    });
+
+  const specialOffers = [
+    { label: t('pricing.offer3mLabel'),  badge: t('pricing.offer3mBadge') },
+    { label: t('pricing.offer6mLabel'),  badge: t('pricing.offer6mBadge') },
+    { label: t('pricing.offer12mLabel'), badge: t('pricing.offer12mBadge') },
+  ];
 
   return (
-    <>
-      <section id="pricing" style={{ padding: '6rem 0', backgroundColor: 'var(--bg-card)' }}>
-        <div className="container">
+    <section id="pricing" style={{ padding: '6rem 0', backgroundColor: 'var(--bg-card)' }}>
+      <div className="container">
 
-          {/* Section header */}
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: -40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          style={{ textAlign: 'center', marginBottom: '3.5rem' }}
+        >
+          <h2 style={{ fontSize: '3rem', color: 'var(--text-main)', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>
+            {t('pricing.title')}
+          </h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto' }}>
+            {t('pricing.subtitle')}
+          </p>
+        </motion.div>
+
+        {/* Row 1 — Musculation & CrossFit + Right column (Option Multi-Activités + Séance Libre) */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+          gap: '1.75rem',
+          marginBottom: '1.75rem',
+          alignItems: 'stretch',
+        }}>
+
+          {/* ── Musculation & CrossFit Card ── */}
           <motion.div
-            initial={{ opacity: 0, y: -100 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 5, type: "spring", bounce: 0.6 }}
-            style={{ textAlign: 'center', marginBottom: '4rem' }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="glass"
+            style={{
+              borderRadius: '16px', padding: '2rem',
+              border: '1px solid rgba(197,160,89,0.28)',
+              display: 'flex', flexDirection: 'column', gap: '1.15rem',
+            }}
           >
-            <h2 style={{ fontSize: '3rem', color: 'var(--text-main)', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>
-              {t('pricing.title')}
-            </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '600px', margin: '0 auto' }}>
-              {t('pricing.subtitle')}
-            </p>
+            {/* Header */}
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
+              <div style={{ color: 'var(--gold-primary)', flexShrink: 0, marginTop: '2px' }}>
+                <DumbbellIcon />
+              </div>
+              <div>
+                <h3 style={{ color: '#F4F4F5', fontSize: '1.35rem', margin: 0, lineHeight: 1.2, fontFamily: 'var(--font-heading)' }}>
+                  {t('pricing.planNames.muscCF')}
+                </h3>
+                <p style={{ color: '#9A948A', fontSize: '13px', margin: '0.25rem 0 0', lineHeight: 1.5 }}>
+                  {t('pricing.desc.muscCF')}
+                </p>
+              </div>
+            </div>
+
+            {/* Plan rows */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {muscCF.plans.map((plan, i) => (
+                <PlanRow key={plan.id} catName={muscCF.name} plan={plan} onBook={openModal} index={i} t={t} />
+              ))}
+            </div>
+
+            {/* Validity & CrossFit Schedule footer */}
+            <div style={{
+              marginTop: 'auto', paddingTop: '0.5rem',
+              display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem',
+            }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+                fontSize: '12px', color: '#9A948A', fontWeight: 600,
+              }}>
+                <CalendarCheck size={15} color="#C5A059" />
+                {t('pricing.validityNote')}
+              </span>
+
+              {onCrossfitClick && (
+                <button
+                  onClick={onCrossfitClick}
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid rgba(197,160,89,0.35)', color: '#C5A059',
+                    padding: '0.5rem 0.9rem', borderRadius: '8px', fontSize: '0.85rem',
+                    fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.1)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+                >
+                  {t('pricing.seeSchedule')}
+                </button>
+              )}
+            </div>
           </motion.div>
 
-          {/* Row 1 — two category cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
-            <CategoryCard cat={muscCT} icon={<DumbbellIcon />} onBook={openModal} delay={0} t={t} />
-            <CategoryCard cat={muscCF} icon={<DumbbellIcon />} onBook={openModal} onCrossfitClick={onCrossfitClick} delay={0.1} t={t} />
-          </div>
+          {/* ── Right Column: Option Multi-Activités + Séance Libre ── */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
 
-          {/* Row 2 — VIP + Séance Libre */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-
-            {/* ── Pack VIP ── */}
+            {/* Option Multi-Activités Card */}
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ scale: 1.02, borderColor: 'rgba(197,160,89,0.70)', boxShadow: '0 12px 35px rgba(197,160,89,0.20)' }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               className="glass"
               style={{
-                borderRadius: '16px', padding: '2.5rem 2rem',
+                borderRadius: '16px', padding: '2rem',
                 border: '1px solid rgba(197,160,89,0.35)',
-                background: 'rgba(197,160,89,0.03)',
-                display: 'flex', flexDirection: 'column', gap: '1.25rem',
+                background: 'linear-gradient(180deg, rgba(197,160,89,0.07) 0%, rgba(255,255,255,0.02) 100%)',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center',
+                gap: '0.9rem', flex: 1, justifyContent: 'center',
+              }}
+            >
+              <div style={{
+                width: '50px', height: '50px', borderRadius: '12px',
+                background: 'rgba(197,160,89,0.14)', border: '1px solid rgba(197,160,89,0.35)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#C5A059',
+              }}>
+                <Layers size={26} strokeWidth={1.75} />
+              </div>
+
+              <h3 style={{
+                color: '#F4F4F5', fontSize: '1.35rem', margin: 0,
+                fontFamily: 'var(--font-heading)', letterSpacing: '0.5px', textTransform: 'uppercase',
+              }}>
+                {t('pricing.multiActivityTitle')}
+              </h3>
+
+              <div style={{
+                background: 'linear-gradient(135deg, #D9B36C 0%, #B88E3F 100%)',
+                color: '#0A0A0A', fontWeight: 900, fontSize: '1.25rem',
+                padding: '0.45rem 1.25rem', borderRadius: '999px',
+                fontFamily: 'var(--font-heading)', letterSpacing: '0.4px',
+                boxShadow: '0 6px 20px rgba(197,160,89,0.25)',
+              }}>
+                {t('pricing.multiActivityPrice')}
+              </div>
+
+              <p style={{ color: '#E4E4E7', fontSize: '0.95rem', margin: '0.2rem 0 0', lineHeight: 1.5, maxWidth: '300px' }}>
+                {t('pricing.multiActivityDesc')}
+              </p>
+              <p style={{ color: '#9A948A', fontSize: '12px', margin: 0 }}>
+                {t('pricing.multiActivityHint')}
+              </p>
+            </motion.div>
+
+            {/* Séance Libre Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.45)' }}
+              className="glass"
+              style={{
+                borderRadius: '16px', padding: '1.85rem 2rem',
+                border: '1px solid rgba(255,255,255,0.08)',
+                display: 'flex', flexDirection: 'column', gap: '1rem',
                 transition: 'border-color 0.3s, box-shadow 0.3s',
               }}
             >
-              {/* Crown + title */}
-              <div style={{ textAlign: 'center' }}>
-                <Crown
-                  size={30}
-                  strokeWidth={1.75}
-                  color="#C5A059"
-                  style={{
-                    display: 'block', margin: '0 auto 0.75rem',
-                    filter: 'drop-shadow(0 0 8px rgba(197,160,89,0.45))',
-                  }}
-                />
-                <h3 style={{ color: '#F4F4F5', fontSize: '1.8rem', margin: '0 0 0.4rem', fontFamily: 'var(--font-heading)' }}>
-                  {t('pricing.planNames.vip')}
-                </h3>
-                <p style={{ color: '#9A948A', fontSize: '13px', margin: '0 0 1rem', lineHeight: 1.5 }}>{t('pricing.desc.vip')}</p>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#C5A059', fontFamily: 'var(--font-heading)' }}>
-                  {formatDA(vip.plans[0].monthlyRate)}
-                  <span style={{ fontSize: '1rem', fontWeight: 400, color: '#9A948A' }}>{t('pricing.pricePerMonth')}</span>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div style={{ color: 'var(--gold-primary)' }}>
+                    <CalendarIcon />
+                  </div>
+                  <div>
+                    <h3 style={{ color: '#F4F4F5', fontSize: '1.3rem', margin: 0, fontFamily: 'var(--font-heading)' }}>
+                      {t('pricing.planNames.libre')}
+                    </h3>
+                    <span style={{ fontSize: '12px', color: '#9A948A' }}>
+                      {t('pricing.sessions.Accès unitaire — sans engagement')}
+                    </span>
+                  </div>
+                </div>
+
+                <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#C5A059', fontFamily: 'var(--font-heading)', whiteSpace: 'nowrap' }}>
+                  {formatDA(libre.plans[0].monthlyRate)}
+                  <span style={{ fontSize: '0.85rem', fontWeight: 400, color: '#9A948A' }}>{t('pricing.pricePerSession')}</span>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {tList('pricing.benefits').map((b, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '14px', color: '#F4F4F5' }}>
-                    <span style={{ color: '#C5A059', fontWeight: 700, flexShrink: 0 }}>✓</span>
-                    {b}
-                  </div>
-                ))}
-              </div>
-
               <button
-                className="btn-glow"
-                onClick={() => openModal(vip.name, vip.plans[0])}
-                style={{ width: '100%', padding: '0.9rem', fontSize: '1rem', borderRadius: '8px', marginTop: 'auto' }}
+                onClick={() => setWaBlocked(!openExternalUrl(SL_WA_URL))}
+                style={{
+                  width: '100%', padding: '0.8rem 1rem', borderRadius: '8px',
+                  background: 'rgba(197,160,89,0.12)', border: '1px solid rgba(197,160,89,0.45)',
+                  color: '#C5A059', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+                  transition: 'all 0.2s',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#C5A059'; e.currentTarget.style.color = '#0A0A0A'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(197,160,89,0.12)'; e.currentTarget.style.color = '#C5A059'; }}
               >
-                {t('pricing.bookVip')}
+                <WAIcon />
+                {t('pricing.bookSession')}
               </button>
-            </motion.div>
 
-            {/* ── Séance Libre ── */}
-            {/* Séance Libre card hidden — uncomment pricing.js entry to restore
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              whileHover={{ scale: 1.02, borderColor: 'rgba(197,160,89,0.35)' }}
-              className="glass"
-              style={{
-                borderRadius: '16px', padding: '2.5rem 2rem',
-                border: '1px solid rgba(255,255,255,0.05)',
-                display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem',
-                transition: 'border-color 0.3s, box-shadow 0.3s',
-              }}
-            >
+              {waBlocked && <WhatsAppBlockedNotice url={SL_WA_URL} />}
             </motion.div>
-            */}
 
           </div>
         </div>
-      </section>
 
-    </>
+        {/* Row 2 — Cardio 100% Gratuit Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="glass"
+          style={{
+            borderRadius: '14px', padding: '1.35rem 1.75rem',
+            marginBottom: '1.75rem',
+            border: '1px solid rgba(197,160,89,0.35)',
+            background: 'linear-gradient(90deg, rgba(197,160,89,0.10) 0%, rgba(197,160,89,0.03) 50%, rgba(197,160,89,0.10) 100%)',
+            textAlign: 'center',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#C5A059' }}>
+            <HeartPulse size={20} strokeWidth={2} />
+            <span style={{
+              fontFamily: 'var(--font-heading)', fontSize: '1.35rem',
+              fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#F4F4F5',
+            }}>
+              {t('pricing.cardioTitle')}
+            </span>
+          </div>
+          <p style={{ margin: 0, color: '#D4D4D8', fontSize: '0.92rem', maxWidth: '680px' }}>
+            {t('pricing.cardioDesc')}
+          </p>
+        </motion.div>
+
+        {/* Row 3 — Offres Spéciales + Pack VIP */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '1.75rem',
+          alignItems: 'stretch',
+        }}>
+
+          {/* ── Offres Spéciales Card ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="glass"
+            style={{
+              borderRadius: '16px', padding: '2rem',
+              border: '1px solid rgba(255,255,255,0.07)',
+              display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '1.4rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', color: '#C5A059' }}>
+              <Gift size={24} strokeWidth={1.75} />
+              <h3 style={{
+                margin: 0, fontSize: '1.5rem', fontFamily: 'var(--font-heading)',
+                textTransform: 'uppercase', letterSpacing: '0.8px', color: '#F4F4F5',
+              }}>
+                {t('pricing.specialOffersTitle')}
+              </h3>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.85rem' }}>
+              {specialOffers.map((offer) => (
+                <div
+                  key={offer.label}
+                  style={{
+                    borderRadius: '12px', padding: '1.15rem 0.65rem',
+                    background: 'rgba(197,160,89,0.06)',
+                    border: '1px solid rgba(197,160,89,0.28)',
+                    textAlign: 'center',
+                    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.55rem',
+                  }}
+                >
+                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#E4E4E7' }}>
+                    {offer.label}
+                  </span>
+                  <span style={{
+                    background: 'linear-gradient(135deg, #D9B36C 0%, #B88E3F 100%)',
+                    color: '#0A0A0A', fontWeight: 900, fontSize: '0.88rem',
+                    padding: '0.35rem 0.65rem', borderRadius: '8px', lineHeight: 1.2,
+                    width: '100%',
+                  }}>
+                    {offer.badge}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* ── Pack VIP ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            whileHover={{ scale: 1.01, borderColor: 'rgba(197,160,89,0.70)', boxShadow: '0 12px 35px rgba(197,160,89,0.20)' }}
+            className="glass"
+            style={{
+              borderRadius: '16px', padding: '2rem',
+              border: '1px solid rgba(197,160,89,0.35)',
+              background: 'rgba(197,160,89,0.03)',
+              display: 'flex', flexDirection: 'column', gap: '1.15rem',
+              transition: 'border-color 0.3s, box-shadow 0.3s',
+            }}
+          >
+            {/* Crown + title */}
+            <div style={{ textAlign: 'center' }}>
+              <Crown
+                size={28}
+                strokeWidth={1.75}
+                color="#C5A059"
+                style={{
+                  display: 'block', margin: '0 auto 0.6rem',
+                  filter: 'drop-shadow(0 0 8px rgba(197,160,89,0.45))',
+                }}
+              />
+              <h3 style={{ color: '#F4F4F5', fontSize: '1.65rem', margin: '0 0 0.35rem', fontFamily: 'var(--font-heading)' }}>
+                {t('pricing.planNames.vip')}
+              </h3>
+              <p style={{ color: '#9A948A', fontSize: '13px', margin: '0 0 0.85rem', lineHeight: 1.5 }}>{t('pricing.desc.vip')}</p>
+              <div style={{ fontSize: '1.9rem', fontWeight: 900, color: '#C5A059', fontFamily: 'var(--font-heading)' }}>
+                {formatDA(vip.plans[0].monthlyRate)}
+                <span style={{ fontSize: '0.95rem', fontWeight: 400, color: '#9A948A' }}>{t('pricing.pricePerMonth')}</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.45rem' }}>
+              {tList('pricing.benefits').map((b, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '13.5px', color: '#F4F4F5' }}>
+                  <span style={{ color: '#C5A059', fontWeight: 700, flexShrink: 0 }}>✓</span>
+                  {b}
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="btn-glow"
+              onClick={() => openModal(vip.name, vip.plans[0])}
+              style={{ width: '100%', padding: '0.85rem', fontSize: '1rem', borderRadius: '8px', marginTop: 'auto' }}
+            >
+              {t('pricing.bookVip')}
+            </button>
+          </motion.div>
+
+        </div>
+      </div>
+    </section>
   );
 };
 
